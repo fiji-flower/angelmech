@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21162f">
+  <meta name="description" content="Spend an ordinary Tuesday with Fiji. Walk the moonlit coast, drop in at Sticky Ghost Arcade, and see who remembers the second cup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AngelMech // An Ordinary Tuesday">
+  <meta property="og:description" content="A playable coastal evening with Fiji. NACREVOID Interactive, Disc 01.">
+  <meta property="og:image" content="assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AngelMech title over the moonlit coastal alley.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="assets/share.jpg">
+  <title>AngelMech // An Ordinary Tuesday</title>
+  <link rel="icon" href="assets/ui/charm.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/ui/coast.webp">
+  <link rel="stylesheet" href="disc.css">
+  <script src="data/disc.js" defer></script><script src="engine.js" defer></script><script src="models.js" defer></script>
+  <script src="environments.js" defer></script><script src="memory.js" defer></script><script src="sound.js" defer></script>
+  <script src="explorer.js" defer></script><script src="fieldmap.js" defer></script><script src="interface.js" defer></script>
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="sigil" viewBox="0 0 100 57">
+    <g fill="currentColor"><path d="M48 29 35 16 2 5l15 14 16 6 11 10-15-8-14-3 11 10 15 4 6 6-12-4 7 8 7 3zm4 0 13-13L98 5 83 19l-16 6-11 10 15-8 14-3-11 10-15 4-6 6 12-4-7 8-7 3z"/><path d="m50 19 3.5 12 10 3.5-10 3.5L50 55l-3.5-17-10-3.5L46.5 31z"/></g>
+    <ellipse cx="50" cy="10" rx="13" ry="4.5" transform="rotate(-8 50 10)" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol></defs></svg>
+  <div id="frame" class="with-crt" data-place="quay">
+    <main id="cover" aria-labelledby="title">
+      <div class="cover-art"></div><div class="cover-shade"></div>
+      <header class="cover-top"><span class="publisher"><svg aria-hidden="true"><use href="#sigil"/></svg>NACREVOID <b>INTERACTIVE</b></span><span class="disc-label">DISC <b>01</b></span></header>
+      <div class="title-body">
+        <div class="title-brand"><svg aria-hidden="true"><use href="#sigil"/></svg><h1 id="title">AngelMech</h1><p>An Ordinary Tuesday</p></div>
+        <nav class="title-menu" aria-label="Title menu">
+          <button class="title-choice" id="new-game"><i aria-hidden="true">▸</i>New Game</button>
+          <button class="title-choice" id="load-game"><i aria-hidden="true">▸</i>Load Memory</button>
+          <button class="title-choice" id="manual-title"><i aria-hidden="true">▸</i>Instruction Manual</button>
+          <button class="title-choice" id="archive-title"><i aria-hidden="true">▸</i>World Archive</button>
+          <button class="title-choice" id="settings-title"><i aria-hidden="true">▸</i>Settings</button>
+        </nav>
+      </div>
+      <footer class="cover-footer"><span>PETAL LUCENT <i>✦</i> NACREVOID</span><span>BUILD 0.001</span></footer>
+    </main>
+    <main id="play" hidden aria-label="Fiji’s Tuesday">
+      <canvas id="world" tabindex="0" aria-label="Third-person world. W A S D to walk, drag to orbit, E to interact."></canvas>
+      <div class="world-vignette"></div>
+      <div id="hud">
+        <div class="idplate"><img src="assets/ui/fiji.webp" alt="Fiji"><div><small>PLAYER 01</small><strong>Fiji</strong></div></div>
+        <button id="minimap" title="Open field map (M)" aria-label="Open field map"><canvas id="radar" width="156" height="102" aria-hidden="true"></canvas><span><b>N ↑</b> MAP <kbd>M</kbd></span></button>
+        <div class="placeplate"><span id="zone"></span><h2 id="place"></h2></div>
+        <div class="menu-tools"><button id="inventory-btn"><kbd>I</kbd> Inventory</button><button id="journal-btn"><kbd>J</kbd> Journal</button><button id="pause-btn" aria-label="Pause menu">Ⅱ</button></div>
+        <div class="move-tip" id="move-tip">W A S D / scroll to walk <span>·</span> drag to look</div>
+        <div class="interact-row" id="interact-row" hidden><button class="interact" id="interact"><kbd>E</kbd> <span></span></button><button id="cycle" aria-label="Next nearby interaction" title="Cycle nearby interactions (Q)">›</button></div>
+        <div class="touchpad" aria-label="Movement controls"><button data-dir="w" aria-label="Walk forward">▲</button><button data-dir="a" aria-label="Step left">◀</button><button data-dir="s" aria-label="Walk backward">▼</button><button data-dir="d" aria-label="Step right">▶</button></div>
+      </div>
+      <div id="speech" hidden role="dialog" aria-labelledby="speaker"><div class="speech-top"><span class="label" id="speaker"></span><button id="end-speech" aria-label="Leave conversation">×</button></div><p id="line"></p><div class="actions" id="responses"></div></div>
+    </main>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="crossing" hidden><div class="loading-ghost" aria-hidden="true"><i></i><b>• •</b></div><small>DISC 01</small><strong id="crossing-name">Sticky Ghost Arcade</strong><button id="skip">Skip <kbd>↵</kbd></button></div>
+    <dialog id="panel" aria-labelledby="panel-heading"><div class="panel-wrap"><header class="panel-head"><div><small id="section-tag"></small><h2 id="panel-heading"></h2></div><button class="close" id="panel-back" aria-label="Back">×</button></header><div id="panel-body"></div></div></dialog>
+    <div class="crt" aria-hidden="true"></div>
+    <noscript><p>This disc needs JavaScript to render the world.</p></noscript>
+  </div>
+</body></html>
